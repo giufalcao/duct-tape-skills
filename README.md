@@ -1,32 +1,49 @@
+<p align="center"><img src="assets/header.svg" width="100%" alt="Giulia Falcão"></p>
+
 # duct-tape-skills
 
-[Português](README.pt-BR.md)
+Small agent skills for Claude and Antigravity, each one fixing one concrete problem. They are plain text files,
+short enough to read before you install them.
 
-Small, readable agent skills by Giulia Falcão, for Claude and Antigravity.
+[Português](#em-português)
 
 | Skill | What it does |
 |---|---|
-| [`funding-radar`](skills/funding-radar/SKILL.md) | Finds Brazilian funding calls and startup credits that fit your project, with the official source for each one. Optional HTML dashboard. Answers in Portuguese |
+| [`funding-radar`](docs/funding-radar.md) | Finds Brazilian funding calls and startup credits that fit your project, with the official source for each one |
 
 ## Install
 
-**Claude Desktop:** zip the skill folder (for example `skills/funding-radar/`) and upload it in Customize > Skills, with code execution turned on.
+Download this repository (**Code > Download ZIP**) and pick a folder inside `skills/`.
 
-**Antigravity:** copy the skill folder into `.agents/skills/` inside your project.
+**Claude Desktop:** zip that one folder and upload it in Customize > Skills, with code execution turned on.
 
-## Use
+**Antigravity:** copy the folder into `.agents/skills/` inside your project.
 
-Ask: "Que editais e grants servem para o meu projeto?"
-
-For the dashboard: "Me mostra em um dashboard."
+Neither path has been tested yet.
 
 ## Before you install
 
-- There is no code to run: only text files and a logo. Read them first.
-- The skill tells the agent not to send your code, project name or personal data in searches.
-- Results depend on the agent's web search, so a call can be missed. Always open the official link.
-- Not yet tested inside Claude Desktop or Antigravity.
+A skill is a set of instructions your agent will follow, so read it first. Each skill's page says what it reaches
+and what is still untested.
+
+## Em português
+
+Skills pequenas para Claude e Antigravity, cada uma resolve um problema concreto. São arquivos de texto, curtos o
+bastante para ler antes de instalar.
+
+**Instalar:** baixe o repositório (**Code > Download ZIP**) e escolha uma pasta dentro de `skills/`. No Claude
+Desktop, compacte essa pasta e suba em Customize > Skills, com a execução de código ligada. No Antigravity, copie a
+pasta para `.agents/skills/` dentro do seu projeto. Nenhum dos dois caminhos foi testado ainda.
+
+**`funding-radar`:** encontra editais brasileiros de fomento e créditos para startups que combinam com o seu
+projeto. Pergunte "Que editais e grants servem para o meu projeto?". Para ver em painel, "Me mostra em um
+dashboard". O agente não deve enviar seu código, nome do projeto ou dados pessoais nas buscas. Ele pode deixar um
+edital passar, então abra sempre o link oficial.
+
+## Add a skill
+
+Follow [`AGENTS.md`](AGENTS.md).
 
 ## License
 
-MIT for the text. The logo (`skills/funding-radar/assets/logo.svg`) and the Giulia Falcão name are not covered.
+[MIT](LICENSE) for the text. The logo, the header image and the Giulia Falcão name are not covered.
