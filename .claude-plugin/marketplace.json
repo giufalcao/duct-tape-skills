@@ -1,0 +1,14 @@
+{
+  "name": "duct-tape",
+  "owner": { "name": "Giulia Falcão" },
+  "metadata": { "description": "Small agent skills, each one fixing one concrete problem." },
+  "plugins": [
+    {
+      "name": "funding-radar",
+      "description": "Finds Brazilian funding calls and startup credits that fit your project, with the official source for each one.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/funding-radar"]
+    }
+  ]
+}

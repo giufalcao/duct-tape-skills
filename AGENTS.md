@@ -14,5 +14,7 @@ docs/<name>.md              page for people
 - Nothing for human readers goes inside the skill folder. The whole folder gets installed.
 - `docs/<name>.md` has: what it does, what to ask, what you get, before you install.
 - Say what the skill reaches (files, web, accounts) and what has not been tested.
+- Add a plugin entry in `.claude-plugin/marketplace.json` pointing to the skill folder, then run
+  `claude plugin validate .`.
 - Add one row to the table and a paragraph in "Em português" in `README.md`.
 - No secrets or personal data in any file.

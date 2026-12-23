@@ -13,13 +13,28 @@ short enough to read before you install them.
 
 ## Install
 
-Download this repository (**Code > Download ZIP**) and pick a folder inside `skills/`.
+**Claude Code** (terminal and desktop app):
 
-**Claude Desktop:** zip that one folder and upload it in Customize > Skills, with code execution turned on.
+```sh
+claude plugin marketplace add giufalcao/duct-tape-skills
+claude plugin install funding-radar@duct-tape
+```
 
-**Antigravity:** copy the folder into `.agents/skills/` inside your project.
+Then open a new session. To update later:
 
-Neither path has been tested yet.
+```sh
+claude plugin marketplace update duct-tape
+claude plugin update funding-radar@duct-tape
+```
+
+**Antigravity** and other coding agents, with Node.js installed:
+
+```sh
+npx skills add giufalcao/duct-tape-skills
+```
+
+The [`skills`](https://github.com/vercel-labs/skills) installer is from Vercel Labs and sends anonymous usage data
+unless you set `DISABLE_TELEMETRY=1`. This second path has not been tested yet.
 
 ## Before you install
 
@@ -31,9 +46,15 @@ and what is still untested.
 Skills pequenas para Claude e Antigravity, cada uma resolve um problema concreto. São arquivos de texto, curtos o
 bastante para ler antes de instalar.
 
-**Instalar:** baixe o repositório (**Code > Download ZIP**) e escolha uma pasta dentro de `skills/`. No Claude
-Desktop, compacte essa pasta e suba em Customize > Skills, com a execução de código ligada. No Antigravity, copie a
-pasta para `.agents/skills/` dentro do seu projeto. Nenhum dos dois caminhos foi testado ainda.
+**Instalar** no Claude Code (terminal e app):
+
+```sh
+claude plugin marketplace add giufalcao/duct-tape-skills
+claude plugin install funding-radar@duct-tape
+```
+
+No Antigravity e em outros agentes de código, com Node.js: `npx skills add giufalcao/duct-tape-skills` (ainda não
+testado).
 
 **`funding-radar`:** encontra editais brasileiros de fomento e créditos para startups que combinam com o seu
 projeto. Pergunte "Que editais e grants servem para o meu projeto?". Para ver em painel, "Me mostra em um
