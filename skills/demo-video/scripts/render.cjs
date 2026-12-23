@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Renders a page that has window.DURATION and window.seek(t) into an MP4. The page gets no network.
-// node render.cjs film.html out.mp4 [--audio track.mp3] [--fps 30] [--max 45]
+// Renders a page that has window.DURATION and window.seek(t) into an MP4. The page gets no network,
+// except Google Fonts with --web-fonts.
+// node render.cjs film.html out.mp4 [--audio track.mp3] [--web-fonts] [--fps 30] [--max 45]
 const fs = require('fs');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
@@ -9,7 +10,8 @@ const { pathToFileURL } = require('url');
 
 function fail(message) { console.error('render: ' + message); process.exit(1); }
 
-const args = process.argv.slice(2);
+const webFonts = process.argv.includes('--web-fonts');
+const args = process.argv.slice(2).filter(a => a !== '--web-fonts');
 const opt = { fps: 30, max: 45, audio: null };
 const files = [];
 for (let i = 0; i < args.length; i++) {
@@ -40,7 +42,9 @@ function loadPlaywright() {
     const problems = [];
     page.on('pageerror', e => problems.push(e.message));
     page.on('requestfailed', r => problems.push('could not load ' + r.url()));
-    await page.route(/^(?!file:|data:|blob:)/, route => route.abort());
+    const fontHost = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+    await page.route(/^(?!file:|data:|blob:)/, route =>
+      webFonts && fontHost.test(route.request().url()) ? route.continue() : route.abort());
     await page.goto(pathToFileURL(path.resolve(page_)).href, { waitUntil: 'load' });
     await page.evaluate(async () => {
       await window.ready;
