@@ -21,8 +21,6 @@ script curto quando a skill precisa, então dá para ler tudo antes de instalar.
 
 ## Instalar
 
-Por enquanto este repositório é privado, então os comandos só funcionam para quem tem acesso.
-
 **Claude Code** (terminal e aba Code do app):
 
 ```sh

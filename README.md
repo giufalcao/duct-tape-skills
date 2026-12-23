@@ -21,8 +21,6 @@ one, so you can read everything before you install it.
 
 ## Install
 
-This repository is private for now, so these commands only work for people with access to it.
-
 **Claude Code** (terminal, and the Code tab of the desktop app):
 
 ```sh

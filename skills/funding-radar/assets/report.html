@@ -66,6 +66,10 @@ group("serve","Servem","Serve","sobre",true);group("falta","Falta um dado","Falt
 group("nao","Não servem","Não serve","nao",false);group("nao_li","Não confirmados","Não confirmado","fonte",false);
 const how=el("details","","",R);el("span","s sobre","Como a busca foi feita",el("summary","","",how));const p=el("div","plain","",how);
 for(const[title,lines]of[["Você informou",D.said],["Li no código",D.code],["Nas buscas",D.searched],["Quem cobra a sua stack",D.billing]])if(lines&&lines.length){el("p","group",title,p);lines.forEach(t=>el("p","",t,p))}
-for(const[state,title]of[["consultada","Fontes consultadas"],["falhou","Fontes que falharam"],["nao_consultada","Não consultadas"]]){const list=(D.sources||[]).filter(s=>s.state===state);if(!list.length)continue;el("p","group",title,p);
-for(const s of list){const line=el("p","","",p);if(String(s.url||"").startsWith("https://")){const a=el("a","",s.name,line);a.href=s.url;a.target="_blank";a.rel="noopener"}else line.append(s.name);if(s.note)line.append(". "+s.note)}}
+const src=D.sources||[],used=src.filter(s=>s.state==="consultada"),left=src.filter(s=>s.state!=="consultada");
+function sources(list,title,cls,open){if(!list.length)return null;const d=el("details","","",R);d.open=open;el("span","s "+cls,title+": "+list.length,el("summary","","",d));const box=el("div","plain","",d);
+for(const s of list){const line=el("p","","",box);if(String(s.url||"").startsWith("https://")){const a=el("a","",s.name,line);a.href=s.url;a.target="_blank";a.rel="noopener"}else line.append(s.name);if(s.note)line.append(". "+s.note)}return box}
+el("h2","","Até onde a busca foi",R);el("p","","Esta busca não é completa. Confira o que foi visitado e o que ficou de fora.",R);
+const box=sources(left,"Não visitadas","confirmar",true);if(box)el("p","group","Quer que eu pesquise alguma destas, ou falta alguma? Peça na conversa.",box);
+sources(used,"Referências usadas","sobre",false);
 </script></body></html>

@@ -39,6 +39,9 @@ line has, when the source gives it, a deadline, value, official link, a quote an
 The report uses a fixed template: `scripts/build.py` fills it with a data file written by your agent. You get both
 files, `radar-data.json` and `radar-de-fomento.html`.
 
+It ends by listing the official pages it used and the sources it did not visit, and asks whether to search any of them
+or one you know.
+
 ## Before you install
 
 - It reads files of your project, searches the web and reads official sites. It is told not to send your code, project

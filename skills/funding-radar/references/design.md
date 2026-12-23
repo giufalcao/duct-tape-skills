@@ -41,7 +41,8 @@ The design is fixed in `assets/report.html`. Do not write HTML or CSS and do not
 
 - `group`: `editais` or `creditos`.
 - `status`: `serve`, `falta`, `nao` or `nao_li`.
-- `state`: `consultada`, `falhou` or `nao_consultada`. List every item of the checklist, opened or not.
+- `state`: `consultada`, `falhou` or `nao_consultada`. List every item of the checklist, opened or not, with its `url` when
+  you have one. The report shows the unvisited ones open, asks the person about them, and lists the references.
 
 The page works out the counts, the order, the days left, the first deadline and what starts open. Do not write them.
 
