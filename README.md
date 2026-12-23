@@ -18,6 +18,7 @@ one, so you can read everything before you install it.
 | Skill | What it does |
 |---|---|
 | [`funding-radar`](docs/funding-radar.md) | Finds Brazilian funding calls and startup credits that fit your project, with the official source for each one |
+| [`demo-video`](docs/demo-video.md) | Makes a short demo video of your product in motion design, from real screens of it |
 
 ## Install
 
@@ -26,6 +27,7 @@ one, so you can read everything before you install it.
 ```sh
 claude plugin marketplace add giufalcao/duct-tape-skills
 claude plugin install funding-radar@duct-tape
+claude plugin install demo-video@duct-tape
 ```
 
 Then open a new session. To update later:
@@ -33,6 +35,7 @@ Then open a new session. To update later:
 ```sh
 claude plugin marketplace update duct-tape
 claude plugin update funding-radar@duct-tape
+claude plugin update demo-video@duct-tape
 ```
 
 **Antigravity** and other coding agents, with Node.js installed:

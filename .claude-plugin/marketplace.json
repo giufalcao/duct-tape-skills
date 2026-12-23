@@ -9,6 +9,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/funding-radar"]
+    },
+    {
+      "name": "demo-video",
+      "description": "Makes a short demo video of your product in motion design, from real screens of it.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/demo-video"]
     }
   ]
 }
