@@ -20,9 +20,7 @@ It reads your README, agent notes and dependency files if it can, then asks ever
 city, product stage, founders, team size, CNPJ, for profit or not, investment, university or incubator ties, and
 whether you want money, training, incubation or credits. The more you answer, the fewer lines stay open.
 
-For an HTML report:
-
-> Me mostra em um dashboard.
+Every search ends with an HTML report. You do not need to ask for it.
 
 ## What you get
 

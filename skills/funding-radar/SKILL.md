@@ -104,9 +104,10 @@ Plain words, no symbols or emoji, in this order:
 
 The list in 7 comes from the checklist of step 2. An item never leaves the list because you did not open it.
 
-## 6. Dashboard, only if asked
+## 6. Report, always
 
-Read `references/design.md`, write the data file and build the report from the template. Do not design your own page.
+Every search ends with the report, without the person asking. Build it before you write the answer of step 5, then
+say where it is. Read `references/design.md`, write the data file and build the report from the template. Do not design your own page.
 In Claude, create the result as an artifact. In other agents, save `radar-de-fomento.html` and say how to open it. The
 numbers in your answer must match the data file.
 
