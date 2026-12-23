@@ -1,6 +1,6 @@
 ---
 name: demo-video
-description: Makes a short motion design demo video (MP4, 16:9, up to 45 seconds) of a web product from real screens of it. Use when someone asks for a demo video, product video, launch video, pitch video, feature walkthrough or "vídeo demo" of their product or startup.
+description: Makes a short motion design demo video (MP4, 16:9, 45 seconds by default) of a web product from real screens of it. Use when someone asks for a demo video, product video, launch video, pitch video, feature walkthrough, sales pitch to institutions or "vídeo demo" of their product or startup.
 ---
 
 # Demo video
@@ -13,14 +13,22 @@ understand at the end and what each scene says decide what to capture. `referenc
 
 ## 1. Ask
 
+**First, four questions that shape everything else.** Ask them before the others, together, unless the request or a
+brief already answers them:
+
+1. **Which demo?** *experience* (what the user lives through, `references/walkthrough.md`), *launch* (the problem and
+   the product, `references/launch.md`) or *institutional pitch* (why an organisation should adopt it,
+   `references/pitch.md`)
+2. **Who watches** and who decides to buy
+3. **How long?** 45 s unless they say otherwise
+4. **Where will it play?** A pitch deck, a site, a message. In a room or muted, the text must carry the story alone
+
 Read what you already have (request, README, brand files in the project). Then ask for what is missing **in one
 message** (a brief that already answers these is the answer; do not ask again):
 
 - Product address and the page to start on
 - What a viewer who never saw the product must understand after watching (the success criterion)
-- Which story: **launch** (what the product is) or **walkthrough** (how one flow works), and from whose side (for
-  example the student's or the teacher's)
-- Who will watch, who decides to buy, and what they should do or believe after
+- What the viewer should do or believe after
 - Stage of the product (validation or sales). It sets the opening problem and the closing invitation
 - Contact for the last scene
 - Brand: logo, colors, fonts, brandbook
@@ -56,7 +64,8 @@ screenshots or a screen recording. Do not go on without real screens.
 
 ## 3. Script, then stop
 
-Read `references/brief.md`, then `references/launch.md` or `references/walkthrough.md`. Write `script.md` with, for each scene: seconds, on screen
+Read `references/brief.md`, then the reference for the kind of demo. Its times are for 45 s: scale them to the length asked
+for, and drop a scene before squeezing one. Write `script.md` with, for each scene: seconds, on screen
 text, the file from `shots/` it uses, and the motion.
 
 Every claim in the text must be something you saw in the product or the person told you. No invented feature, screen,
@@ -100,6 +109,8 @@ Motion rules:
 ```sh
 node <skill folder>/scripts/render.cjs film.html demo.mp4            # --audio track.mp3, --web-fonts
 ```
+
+The renderer stops at 45 s. For a longer video the person asked for, add `--max <seconds>`.
 
 With no music file and a yes to a synthesized track, write a short script that generates a WAV (a soft chord pad, a light
 pulse, a small sound on each entrance), so there is no rights question. Say that it is simple and that you did not hear
