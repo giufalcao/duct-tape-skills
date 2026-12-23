@@ -6,6 +6,7 @@ Each skill solves one problem and works on its own.
 skills/<name>/SKILL.md      what the agent follows
 skills/<name>/references/   longer material, read only when needed
 skills/<name>/assets/       files the output uses
+skills/<name>/scripts/      code, only when text is not enough. No network calls unless the page says so
 docs/<name>.md              page for people
 ```
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Radar de fomento</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#FDF8F4;--raised:#fff;--text:#26252A;--comet:#192939;--muted:#555E65;--primary:#663040;--copper:#A47353;--border:#D9C4BF;--nude:#DED0C3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 20px 40px}
+.brand svg{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:16px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+h1{font-size:40px;line-height:1.15;font-weight:300;letter-spacing:.02em;color:var(--comet);margin:4px 0 8px}
+h2{font-size:22px;font-weight:400;color:var(--comet);margin:40px 0 12px}
+h3{font-size:17px;line-height:1.4;font-weight:600;color:var(--comet);margin:8px 0 4px}
+p{margin:4px 0}
+.intro{margin:32px 0 20px}.lead{font-size:18px;font-weight:300}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--comet);color:var(--bg);border-radius:16px;padding:28px}
+.hero .label{color:var(--border)}.hero h3{color:var(--bg);font-size:21px;font-weight:400}.hero a{color:var(--bg)}
+.days{text-align:center;border-right:1px solid var(--copper);padding-right:28px}.days b{display:block;font-size:64px;line-height:1;font-weight:200}
+.muted{color:var(--muted);font-size:13px}
+details{background:var(--raised);border:1px solid var(--border);border-radius:16px;margin-top:12px;padding:0 16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Abrir";color:var(--primary);font-weight:600;font-size:13px}
+details[open]>summary::after{content:"Fechar"}
+.s{display:inline-block;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;background:#ECEBEE;color:#44434B}
+.s.confirmar{background:#FAEFCB;color:#66401A}.s.fonte{background:#F4EAE7;color:var(--primary)}.s.sobre{background:var(--nude);color:var(--comet)}
+.item{display:grid;grid-template-columns:1fr 210px;gap:20px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.item>div:last-child{border-left:1px solid var(--border);padding-left:20px}
+.item dt{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.item dd{margin:2px 0 12px;font-weight:600;color:var(--comet)}.item dl{margin:0}
+blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--copper);color:var(--muted);font-size:13px}
+.plain{padding:0 0 16px}
+a{color:var(--primary);font-weight:600}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+footer{margin-top:40px;border-top:1px solid var(--border);padding-top:16px}
+@media(max-width:640px){h1{font-size:32px}.hero,.item{grid-template-columns:1fr}.days{border:0;padding:0;text-align:left}.item>div:last-child{border:0;padding:0}}
+.group{font-size:13px;font-weight:600;color:var(--muted);margin:4px 0 8px}.plain p{margin:4px 0}
+</style></head><body><main>
+<div class="brand"><!--HEADER--></div>
+<div id="report"></div>
+<footer class="label">Radar de fomento / skill de Giulia Falcão</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),R=document.getElementById("report");
+const el=(tag,cls,text,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;if(parent)parent.append(e);return e};
+const link=(url,parent)=>{if(!String(url||"").startsWith("https://"))return;const a=el("a","","Abrir fonte oficial",el("p","","",parent));a.href=url;a.target="_blank";a.rel="noopener"};
+const br=d=>d.split("-").reverse().join("/");
+const days=d=>Math.round((Date.parse(d)-Date.parse(D.date))/864e5);
+const items=D.items||[],by=s=>items.filter(i=>i.status===s).sort((a,b)=>(a.deadline||"9").localeCompare(b.deadline||"9"));
+const n=(k,one,many)=>k+" "+(k===1?one:many);
+const serve=by("serve").length,falta=by("falta").length,unread=by("nao_li").length;
+const intro=el("div","intro","",R);el("div","label","Consulta em "+br(D.date),intro);el("h1","","Radar de fomento",intro);
+const parts=[];if(falta)parts.push(n(falta,"depende","dependem")+" de um dado");if(unread)parts.push(n(unread,"não foi confirmada","não foram confirmadas"));
+el("p","lead",(serve?n(serve,"opção serve","opções servem"):"Nada está confirmado")+"."+(parts.length?" "+parts.join(" e ")+".":""),intro);
+const next=items.filter(i=>(i.status==="serve"||i.status==="falta")&&i.deadline&&days(i.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline))[0];
+if(next){const h=el("div","hero","",R),d=el("div","days","",h);el("b","",String(days(next.deadline)),d);d.append(days(next.deadline)===1?"dia":"dias");
+const x=el("div","","",h);el("div","label","Primeiro prazo: "+br(next.deadline),x);el("h3","",next.name,x);if(next.pay)el("p","","Você paga "+next.pay,x);if(next.question)el("p","","Confirme antes: "+next.question,x);link(next.url,x)}
+el("h2","","O que a busca encontrou",R);
+function card(i,label,parent){const c=el("div","item","",parent),l=el("div","","",c);el("span","s "+({serve:"sobre",falta:"confirmar",nao:"nao",nao_li:"fonte"})[i.status],label,l);
+el("h3","",i.name,l);if(i.reason)el("p","",i.reason,l);if(i.question)el("p","","Falta responder: "+i.question,l);if(i.quote)el("blockquote","",i.quote,l);link(i.url,l);
+const dl=el("dl","","",el("div","","",c));for(const[k,v]of[["Prazo",i.deadline?br(i.deadline):i.deadline_text],["Valor",i.value],["Você paga",i.pay],["Tipo",i.type],["Cobre",i.covers]])if(v){el("dt","",k,dl);el("dd","",v,dl)}}
+function group(status,title,label,cls,open){const list=by(status);if(!list.length)return;const d=el("details","","",R);d.open=open;el("span","s "+cls,title+": "+list.length,el("summary","","",d));
+for(const[g,name]of[["editais","Editais e programas"],["creditos","Grants para a sua stack"]]){const part=list.filter(i=>i.group===g);if(part.length){el("p","group",name,d);part.forEach(i=>card(i,label,d))}}}
+group("serve","Servem","Serve","sobre",true);group("falta","Falta um dado","Falta um dado","confirmar",true);
+group("nao","Não servem","Não serve","nao",false);group("nao_li","Não confirmados","Não confirmado","fonte",false);
+const how=el("details","","",R);el("span","s sobre","Como a busca foi feita",el("summary","","",how));const p=el("div","plain","",how);
+for(const[title,lines]of[["Você informou",D.said],["Li no código",D.code],["Nas buscas",D.searched],["Quem cobra a sua stack",D.billing]])if(lines&&lines.length){el("p","group",title,p);lines.forEach(t=>el("p","",t,p))}
+for(const[state,title]of[["consultada","Fontes consultadas"],["falhou","Fontes que falharam"],["nao_consultada","Não consultadas"]]){const list=(D.sources||[]).filter(s=>s.state===state);if(!list.length)continue;el("p","group",title,p);
+for(const s of list){const line=el("p","","",p);if(String(s.url||"").startsWith("https://")){const a=el("a","",s.name,line);a.href=s.url;a.target="_blank";a.rel="noopener"}else line.append(s.name);if(s.note)line.append(". "+s.note)}}
+</script></body></html>

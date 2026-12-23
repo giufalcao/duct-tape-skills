@@ -16,29 +16,36 @@ Other agents: see the [README](../README.md#install).
 
 > Que editais e grants servem para o meu projeto?
 
-It reads your project if it can, then asks only for what is missing: area, state, whether you have a CNPJ, ties to a
-university or incubator, team size, product stage, for profit or not, investment received.
+It reads your README, agent notes and dependency files if it can, then asks everything else before searching: state and
+city, product stage, founders, team size, CNPJ, for profit or not, investment, university or incubator ties, and
+whether you want money, training, incubation or credits. The more you answer, the fewer lines stay open.
 
-For an HTML dashboard:
+For an HTML report:
 
 > Me mostra em um dashboard.
 
 ## What you get
 
-Two tables, one for calls and programs and one for credits on the tools you use. Each line has a deadline, value,
-official link, a quote from the source and one of these:
+First the short answer and the next deadline. Then calls and programs, and credits for the tools you pay for. Each
+line has, when the source gives it, a deadline, value, official link, a quote and one of these:
 
 | Status | Meaning |
 |---|---|
 | Serve | every requirement was checked on the official source |
 | Não serve | one requirement fails, and it says which |
-| Falta um dado | your answer to one question settles it |
-| Fonte não lida | the source did not open or does not say |
+| Falta um dado | one question settles it, and it says which |
+| Não confirmado | the official page was not read, does not say, or contradicts itself |
+
+The report uses a fixed template: `scripts/build.py` fills it with a data file written by your agent. You get both
+files, `radar-data.json` and `radar-de-fomento.html`.
 
 ## Before you install
 
-- There is no code to run, only text files and a logo.
-- It searches the web and reads official sites. It is told not to send your code, project name or personal data.
-- Some official notices are PDFs your agent may not be able to read. They show as Fonte não lida.
-- A call can be missed, because it depends on your agent's web search. Always open the official link.
-- Installed and run once in Claude Code. Not tested in Antigravity, and whether it starts on its own has not been checked.
+- It reads files of your project, searches the web and reads official sites. It is told not to send your code, project
+  name or personal data.
+- The only code is `scripts/build.py` (Python 3). It makes no network calls.
+- **It is not complete.** In tests, some official sites did not open and some local incubators were never checked. A
+  call can be missed. Always open the official link.
+- Some official notices are PDFs your agent may not be able to read.
+- The report template was built in several full runs and came out with the same design. Which sources get opened
+  varies from one run to the next.

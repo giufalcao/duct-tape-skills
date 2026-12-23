@@ -4,8 +4,8 @@
 
 # duct-tape-skills
 
-Small agent skills, each one fixing one concrete problem. They are plain text files, short enough to read before
-you install them.
+Small agent skills, each one fixing one concrete problem. Mostly text files, plus a short script when a skill needs
+one, so you can read everything before you install it.
 
 - [Skills](#skills)
 - [Install](#install)
@@ -21,7 +21,9 @@ you install them.
 
 ## Install
 
-**Claude Code** (terminal and desktop app):
+This repository is private for now, so these commands only work for people with access to it.
+
+**Claude Code** (terminal, and the Code tab of the desktop app):
 
 ```sh
 claude plugin marketplace add giufalcao/duct-tape-skills
