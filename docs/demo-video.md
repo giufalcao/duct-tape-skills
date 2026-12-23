@@ -1,6 +1,6 @@
 # demo-video
 
-Makes a short motion design video of your web product from real screens of it: MP4, 1920×1080, up to 45 seconds.
+Makes a short motion design video of your web product from real screens of it: MP4, 1920×1080, 45 seconds unless you ask for another length.
 It answers in your language. The instructions it follows are in [`SKILL.md`](../skills/demo-video/SKILL.md).
 
 ## Install
