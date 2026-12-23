@@ -17,7 +17,7 @@ Other agents: see the [README](../README.md#install).
 > Que editais e grants servem para o meu projeto?
 
 It reads your project if it can, then asks only for what is missing: area, state, whether you have a CNPJ, ties to a
-university or incubator, team size.
+university or incubator, team size, product stage, for profit or not, investment received.
 
 For an HTML dashboard:
 
@@ -39,5 +39,6 @@ official link, a quote from the source and one of these:
 
 - There is no code to run, only text files and a logo.
 - It searches the web and reads official sites. It is told not to send your code, project name or personal data.
+- Some official notices are PDFs your agent may not be able to read. They show as Fonte não lida.
 - A call can be missed, because it depends on your agent's web search. Always open the official link.
-- Installing in Claude Code has been tried. Running it there and in Antigravity has not been tested.
+- Installed and run once in Claude Code. Not tested in Antigravity, and whether it starts on its own has not been checked.

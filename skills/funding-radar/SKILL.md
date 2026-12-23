@@ -15,7 +15,10 @@ If you can read the code, take product, area and stack from the README and depen
 - Stack (optional)
 - State and city
 - Has a CNPJ? Since when? Approximate revenue
-- Ties to a university, research institute (ICT) or incubator
+- Ties to a university, research institute (ICT) or incubator, and which one
+- Product stage: idea, validation, running with users, earning revenue
+- For profit or not
+- Investment received: none, angel, venture capital fund (which)
 - Team size
 
 ## 2. Search
@@ -42,6 +45,18 @@ Starting points:
 Also search within the project's area, for example health (Ministry of Health, SUS, teaching hospitals) or education.
 
 Every source ends as **consulted**, **failed** or **not applicable**. Show that list at the end.
+
+### Calls in phases
+
+Some calls have several submission dates, one per phase. Find which phase accepts new applicants. A later date that only
+takes projects approved in an earlier phase is not an open call: once the entry phase has closed, the status is
+Não serve.
+
+### PDF that does not open as text
+
+A web fetch may return a call's PDF as unreadable binary. If the fetched file was saved locally, extract the text
+(`pdftotext -layout file.pdf -` when available). Otherwise mark Fonte não lida and give the link. Never fill the gap from
+a news story or a listing site.
 
 ## 3. Classify
 
