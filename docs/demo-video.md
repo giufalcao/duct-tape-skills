@@ -36,6 +36,6 @@ and the script.
 - Screenshots and the video stay on the machine where your agent runs. Your agent's provider sees what the agent
   reads.
 - **What was tested:** the render script with the starter page, a placeholder image and a test tone, including the
-  length limit and the network block. **Not tested:** a whole run on a real product, sign in, and agents other than
-  Claude Code.
+  length limit and the network block, and one 45 s video from the public pages of a real product. **Not tested:**
+  screens behind a sign in, music chosen for a real video, and agents other than Claude Code.
 - The result is interface and typography in motion. It does not film people, narrate or compose music.

@@ -62,7 +62,9 @@ Motion rules:
 - At most 8 words per text block, on screen for at least 1.5 s and at least 0.35 s per word
 - Ease out to enter, ease in to leave, 0.3 to 0.8 s
 - One thing to look at per moment
-- Push into the real screen to show a detail. Never redraw the interface or type text into it
+- Push into the real screen to show a detail. A zoom never cuts through text: capture or crop that panel on its own
+  instead. Never redraw the interface or type text into it
+- A demo or mockup on a landing page is not the product in use. Label it as an example on screen
 - Brand colors and fonts only. Without brand files, take them from the product and say so
 
 ## 5. Render
