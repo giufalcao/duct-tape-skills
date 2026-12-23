@@ -34,7 +34,7 @@ footer{margin-top:24px}
 
 ## Structure
 
-`header` (logo), `h1`, a `section.box` named Informações usadas na busca, `div.top`, two `select` side by side in one `div.f` (all statuses, all types), two `section.box` (Editais e programas, Grants para a sua stack) with one `article` per item, a `section.box` for Fontes, `footer.r`.
+`header` (logo), `h1`, a `section.box` named Informações usadas na busca, `div.top`, two labelled `select` side by side in one `div.f` (Situação: Todas; Tipo: Todos), two `section.box` (Editais e programas, Grants para a sua stack) with one `article` per item, a `section.box` for Fontes, `footer.r`.
 
 - `div.top`: three blocks, each a `span.r` label and a value: Consulta, Próximo prazo, Fontes.
 - `article`: first `div` with `span.s.serve|confirmar|fonte|nao`, `h2`, reason, `blockquote` with the evidence, link.
@@ -47,6 +47,14 @@ footer{margin-top:24px}
 ## Length
 
 The first screen answers what is open and by when. Everything else opens on click, with native `details` and `summary`, closed by default: each block in Informações usadas na busca and in Fontes (the summary is the state pill with its count), and in each `article` the reason and the evidence quote. Status, name, deadline, value and official link stay visible.
+
+## Filters
+
+The field name stays above the value, so the value is short. Draw the arrow yourself so it sits in the same place in every browser.
+
+```css
+.f label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555E65}.f select{appearance:none;-webkit-appearance:none;height:36px;min-width:180px;padding:0 36px 0 12px;font-weight:400;letter-spacing:0;text-transform:none;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2326252A' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}@media(max-width:640px){.f label{flex:1}.f select{height:40px;min-width:0;width:100%}}
+```
 
 ## Color and state
 
