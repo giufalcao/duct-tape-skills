@@ -16,7 +16,8 @@ Other agents: see the [README](../README.md#install).
 
 > Faz um vídeo demo do meu produto mostrando como funciona o fluxo principal.
 
-It asks for the address, which story you want (what the product is, or how one flow works), who will watch, your
+It first asks which demo you want (experience, launch or institutional pitch), who will watch, how long and where it
+plays. Then the address, your
 brand files, a test account if there is a login, and music you have the right to use.
 
 It shows you the script and waits for your yes before rendering. You can also send your own brief: audience, what they
