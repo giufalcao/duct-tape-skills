@@ -35,6 +35,13 @@ First check what rules things out: CNPJ, state and ICT ties. They set the order.
 
 **With a CNPJ**, in this order: Finep, the state foundation, CNPq, national and local programs, ICT partnership, credits.
 
+**Local hubs, always.** Whatever the order above, search for the incubators, tech parks and innovation hubs of the
+person's city and state, then open the site of each one found and look for its open calls (incubation, pre-incubation,
+acceleration). Do this even when the person already has an incubator. A hub you did not open goes to the sources list as
+not consulted, by name.
+
+Use news and listing sites only to find a call. Read its rules on the official page of whoever runs it.
+
 Starting points:
 
 - Finep: https://www.finep.gov.br/oportunidades
@@ -44,7 +51,7 @@ Starting points:
 
 Also search within the project's area, for example health (Ministry of Health, SUS, teaching hospitals) or education.
 
-Every source ends as **consulted**, **failed** or **not applicable**. Show that list at the end.
+Every source ends as **consulted**, **failed** or **not applicable**. Show that list at the end. Group it by state, one source per line with its link and a short note, never as a paragraph.
 
 ### Calls in phases
 
@@ -73,6 +80,8 @@ If only an ICT can submit, do not drop it without saying whether a partnership i
 
 ## Output
 
+Start with **Informações usadas na busca**, in three lists: what the person told you, what you read in the code, and what is missing with the result it would change.
+
 Two separate tables:
 
 1. **Editais e programas:** money, training and incubation.
@@ -88,7 +97,8 @@ End with the most urgent next step and the list of sources.
 
 ## Rules
 
-- Never say Serve without reading the rule on the official source.
+- Never say Serve or Não serve without reading the rule on the official source. A news story, a listing site or a search
+  summary is not enough for either: mark Fonte não lida and say where you saw it.
 - If a source does not open, say which. Do not conclude that there are no calls.
 - Never invent a deadline, value or requirement.
 - Before giving a deadline, look for an errata, amendment or extension of the call. The latest one wins.

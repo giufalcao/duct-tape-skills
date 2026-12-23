@@ -34,15 +34,23 @@ footer{margin-top:24px}
 
 ## Structure
 
-`header` (logo), `h1`, one line summarizing the project, `div.top`, filters in `div.f`, two `section.box` (Editais e programas, Grants para a sua stack) with one `article` per item, the list of sources, `footer.r`.
+`header` (logo), `h1`, a `section.box` named Informações usadas na busca, `div.top`, two `select` side by side in one `div.f` (all statuses, all types), two `section.box` (Editais e programas, Grants para a sua stack) with one `article` per item, a `section.box` for Fontes, `footer.r`.
 
 - `div.top`: three blocks, each a `span.r` label and a value: Consulta, Próximo prazo, Fontes.
 - `article`: first `div` with `span.s.serve|confirmar|fonte|nao`, `h2`, reason, `blockquote` with the evidence, link.
 - Second `div`: type in `.r`, deadline and value in `.m`.
 
+- Fontes: one block per state (Consultadas, Falharam, Só por busca, Não consultadas), each with its count in a `span.s` and one source per line: name as a link, then a short note. Leave out empty states. Never write them as a paragraph.
+
+- Informações usadas na busca: three blocks, Você informou, Lido no código, Não informado, one item per line. In Não informado, say which result each answer would change. Never present something read or guessed as something the person said.
+
+## Length
+
+The first screen answers what is open and by when. Everything else opens on click, with native `details` and `summary`, closed by default: each block in Informações usadas na busca and in Fontes (the summary is the state pill with its count), and in each `article` the reason and the evidence quote. Status, name, deadline, value and official link stay visible.
+
 ## Color and state
 
-- Wine only on links, the active filter and focus.
+- Wine only on links and focus.
 - Color never signals alone: the pill always has the word Serve, Falta um dado, Fonte não lida or Não serve.
 - No gradients and no large color blocks.
 
