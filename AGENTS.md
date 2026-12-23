@@ -16,5 +16,6 @@ docs/<name>.md              page for people
 - Say what the skill reaches (files, web, accounts) and what has not been tested.
 - Add a plugin entry in `.claude-plugin/marketplace.json` pointing to the skill folder, then run
   `claude plugin validate .`.
-- Add one row to the table in both languages in `README.md`.
+- Add one row to the table in `README.md` and in `README.pt-BR.md`. Any change to one README goes into the other in
+  the same commit, with the same sections in the same order.
 - No secrets or personal data in any file.
