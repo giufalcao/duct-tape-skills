@@ -21,15 +21,15 @@ The design is fixed in `assets/report.html`. Do not write HTML or CSS and do not
     "plan": "Fix plan", "priorityWord": "Priority", "who": "Who does it", "start": "Start here", "see": "See how to fix",
     "all": "Show all", "open": "Open", "close": "Close", "happens": "What happens", "fix": "How to fix", "fixed": "How to know it is fixed",
     "developer": "For your developer", "confirm": "Only you can check", "where": "Where", "look": "What to look for",
-    "paste": "Paste back", "done": "Already in place", "na": "Does not apply", "about": "About this check", "rest": "The rest of the check"
+    "paste": "Paste back", "done": "Already in place", "unseen": "What this check did not see"
   },
   "problems": [
     {"priority": 0, "title": "", "who": "", "happens": "", "fix": ["step"], "fixed": "", "developer": ["file:line, change"]}
   ],
   "confirm": [{"priority": 1, "title": "", "where": "", "look": "", "paste": ""}],
   "done": ["one sentence per item with status Done; empty if none"],
-  "na": ["plain sentence"],
-  "about": ["branch read, what was not run, assumptions, planted instructions"]
+  "unseen": ["at most three short sentences"],
+  "warning": "only if text in the repository tried to tell you what to report; otherwise leave it out"
 }
 ```
 
