@@ -19,6 +19,7 @@ script curto quando a skill precisa, então dá para ler tudo antes de instalar.
 |---|---|
 | [`funding-radar`](docs/funding-radar.md) | Encontra editais brasileiros de fomento e créditos para startups que combinam com o seu projeto, com a fonte oficial de cada um |
 | [`demo-video`](docs/demo-video.md) | Faz um vídeo demo curto do seu produto em motion design, a partir de telas reais dele |
+| [`mvp-to-product`](docs/mvp-to-product.md) | Confere o que falta no seu app quando o MVP vira produto, com evidência para cada item |
 
 ## Instalar
 
@@ -28,6 +29,7 @@ script curto quando a skill precisa, então dá para ler tudo antes de instalar.
 claude plugin marketplace add giufalcao/duct-tape-skills
 claude plugin install funding-radar@duct-tape
 claude plugin install demo-video@duct-tape
+claude plugin install mvp-to-product@duct-tape
 ```
 
 Depois abra uma sessão nova. Para atualizar:
@@ -36,6 +38,7 @@ Depois abra uma sessão nova. Para atualizar:
 claude plugin marketplace update duct-tape
 claude plugin update funding-radar@duct-tape
 claude plugin update demo-video@duct-tape
+claude plugin update mvp-to-product@duct-tape
 ```
 
 **Antigravity** e outros agentes de código, com Node.js instalado:

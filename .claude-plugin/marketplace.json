@@ -16,6 +16,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/demo-video"]
+    },
+    {
+      "name": "mvp-to-product",
+      "description": "Checks what your app is missing as it goes from MVP to product, with evidence for each item.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/mvp-to-product"]
     }
   ]
 }
