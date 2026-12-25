@@ -71,5 +71,6 @@ const side=el("dl","side",null,el("div","",null,c));for(const[k,v]of[[T.priority
 function group(title,count){const d=el("details","",null,R),sum=el("summary","",null,d);el("span","s sobre",title+": "+count,sum);return d}
 if((D.confirm||[]).length){el("h2","",T.confirm,R).id="confirm";[...D.confirm].sort((a,b)=>a.priority-b.priority).forEach(x=>{const d=el("details","",null,R),sum=el("summary","",null,d);d.dataset.p=x.priority;badge(x.priority,sum);el("span","title",x.title,sum);const c=el("div","item",null,d),dl=el("dl","",null,el("div","",null,c));
 for(const[k,v]of[[T.where,x.where],[T.look,x.look],[T.paste,x.paste]]){el("dt","",k,dl);el("dd","",v,dl)}c.style.gridTemplateColumns="1fr"})}
+if(["done","na","about"].some(k=>(D[k]||[]).length))el("h2","",T.rest,R);
 for(const[key,title]of[["done",T.done],["na",T.na],["about",T.about]])if((D[key]||[]).length)list("ul",D[key],group(title,D[key].length));
 </script></body></html>
