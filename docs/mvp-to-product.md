@@ -28,11 +28,12 @@ It reads your code first, then asks which level you want, where your users are a
 
 An HTML page you can read without being a developer (it needs Python 3 to be built):
 
-- a verdict and a fix plan in priority order: now (P0), next (P1), later (P2);
+- a short verdict, what the check did not see, and what is already in place;
+- the first thing to fix;
+- a fix plan in priority order: now (P0), next (P1), later (P2), with boxes that filter it;
 - for each problem, what happens in plain words, how to fix it, how to know it is fixed, and a technical note to hand to
   a developer;
-- what only you can check, with where to click;
-- what is already in place.
+- what only you can check, with where to click.
 
 A capable agent already finds many of these problems on its own. What the skill adds is the same list every time,
 evidence and a plan in order.
