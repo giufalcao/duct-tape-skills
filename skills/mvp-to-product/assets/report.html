@@ -60,16 +60,16 @@ const problems=[...(D.problems||[])].sort((a,b)=>a.priority-b.priority);
 const intro=el("div","intro",null,R);el("div","label",T.title+" · "+D.app+" · "+D.date,intro);el("h1","",D.verdict,intro);if(D.summary)el("p","lead",D.summary,intro);el("p","muted",T.private,intro);
 const openProblem=i=>{show(null);const d=document.getElementById("p"+i);d.open=true;d.scrollIntoView()};
 if(problems.length){const h=el("div","hero",null,R);el("div","label",T.start,h);el("h3","",problems[0].title,h);el("p","",problems[0].fix[0],h);const a=el("a","",T.see,el("p","",null,h));a.href="#p1";a.onclick=e=>{e.preventDefault();openProblem(1)}}
-const counts=el("div","counts",null,R);const buttons=[0,1,2].map(p=>{const n=problems.filter(x=>x.priority===p).length,c=el("button","count",null,counts);c.type="button";c.disabled=!n;c.setAttribute("aria-pressed","false");el("b","",String(n),c);el("div","label",T.priority[p],c);el("div","muted",T.meaning[p],c);c.onclick=()=>show(c.getAttribute("aria-pressed")==="true"?null:p);return c});
+const counts=el("div","counts",null,R);const buttons=[0,1,2].map(p=>{const n=problems.filter(x=>x.priority===p).length,c=el("button","count",null,counts);c.type="button";c.disabled=!n&&!(D.confirm||[]).some(x=>x.priority===p);c.setAttribute("aria-pressed","false");el("b","",String(n),c);el("div","label",T.priority[p],c);el("div","muted",T.meaning[p],c);c.onclick=()=>show(c.getAttribute("aria-pressed")==="true"?null:p);return c});
 const all=el("button","all",T.all,R);all.type="button";all.hidden=true;all.onclick=()=>show(null);
-function show(p){buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===p)));all.hidden=p===null;document.querySelectorAll("[data-p]").forEach(e=>e.hidden=p!==null&&Number(e.dataset.p)!==p)}
+function show(p){buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===p)));all.hidden=p===null;document.querySelectorAll("[data-p]").forEach(e=>e.hidden=p!==null&&Number(e.dataset.p)!==p);const h=document.getElementById("confirm");if(h)h.hidden=p!==null&&!(D.confirm||[]).some(x=>x.priority===p)}
 el("h2","",T.plan,R);
 problems.forEach((x,i)=>{const d=el("details","",null,R);d.id="p"+(i+1);d.dataset.p=x.priority;const sum=el("summary","",null,d);badge(x.priority,sum);el("span","title",(i+1)+". "+x.title,sum);
 const c=el("div","item",null,d),l=el("div","",null,c),dl=el("dl","",null,l);el("dt","",T.happens,dl);el("dd","",x.happens,dl);el("dt","",T.fix,dl);list("ol",x.fix,el("dd","",null,dl));el("dt","",T.fixed,dl);el("dd","",x.fixed,dl);
 const dev=el("details","",null,l);el("summary","",T.developer,dev);list("ul",x.developer,dev);
 const side=el("dl","side",null,el("div","",null,c));for(const[k,v]of[[T.priorityWord,T.priority[x.priority]],[T.who,x.who]]){el("dt","",k,side);el("dd","",v,side)}});
 function group(title,count){const d=el("details","",null,R),sum=el("summary","",null,d);el("span","s sobre",title+": "+count,sum);return d}
-if((D.confirm||[]).length){el("h2","",T.confirm,R);[...D.confirm].sort((a,b)=>a.priority-b.priority).forEach(x=>{const d=el("details","",null,R),sum=el("summary","",null,d);badge(x.priority,sum);el("span","title",x.title,sum);const c=el("div","item",null,d),dl=el("dl","",null,el("div","",null,c));
+if((D.confirm||[]).length){el("h2","",T.confirm,R).id="confirm";[...D.confirm].sort((a,b)=>a.priority-b.priority).forEach(x=>{const d=el("details","",null,R),sum=el("summary","",null,d);d.dataset.p=x.priority;badge(x.priority,sum);el("span","title",x.title,sum);const c=el("div","item",null,d),dl=el("dl","",null,el("div","",null,c));
 for(const[k,v]of[[T.where,x.where],[T.look,x.look],[T.paste,x.paste]]){el("dt","",k,dl);el("dd","",v,dl)}c.style.gridTemplateColumns="1fr"})}
 for(const[key,title]of[["done",T.done],["na",T.na],["about",T.about]])if((D[key]||[]).length)list("ul",D[key],group(title,D[key].length));
 </script></body></html>
