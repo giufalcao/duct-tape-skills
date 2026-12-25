@@ -19,6 +19,7 @@ one, so you can read everything before you install it.
 |---|---|
 | [`funding-radar`](docs/funding-radar.md) | Finds Brazilian funding calls and startup credits that fit your project, with the official source for each one |
 | [`demo-video`](docs/demo-video.md) | Makes a short demo video of your product in motion design, from real screens of it |
+| [`mvp-to-product`](docs/mvp-to-product.md) | Checks what your app is missing as it goes from MVP to product, with evidence for each item |
 
 ## Install
 
@@ -28,6 +29,7 @@ one, so you can read everything before you install it.
 claude plugin marketplace add giufalcao/duct-tape-skills
 claude plugin install funding-radar@duct-tape
 claude plugin install demo-video@duct-tape
+claude plugin install mvp-to-product@duct-tape
 ```
 
 Then open a new session. To update later:
@@ -36,6 +38,7 @@ Then open a new session. To update later:
 claude plugin marketplace update duct-tape
 claude plugin update funding-radar@duct-tape
 claude plugin update demo-video@duct-tape
+claude plugin update mvp-to-product@duct-tape
 ```
 
 **Antigravity** and other coding agents, with Node.js installed:

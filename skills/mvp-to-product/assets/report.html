@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MVP to product</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#FDF8F4;--raised:#fff;--text:#26252A;--comet:#192939;--muted:#555E65;--primary:#663040;--copper:#A47353;--border:#D9C4BF;--nude:#DED0C3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 20px 40px}
+.brand svg{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:16px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+h1{font-size:40px;line-height:1.15;font-weight:300;letter-spacing:.02em;color:var(--comet);margin:4px 0 8px}
+h2{font-size:22px;font-weight:400;color:var(--comet);margin:40px 0 12px}
+h3{font-size:17px;line-height:1.4;font-weight:600;color:var(--comet);margin:8px 0 4px}
+p{margin:4px 0}.muted{color:var(--muted);font-size:13px}.lead{font-size:18px;font-weight:300}
+.intro{margin:32px 0 20px}
+.hero{display:block;background:var(--comet);color:var(--bg);border-radius:16px;padding:24px 28px}
+.hero .label{color:var(--border)}.hero h3{color:var(--bg);font-size:21px;font-weight:400}.hero a{color:var(--bg)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.count{font:inherit;text-align:left;cursor:pointer;background:var(--raised);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.count b{display:block;font-size:40px;line-height:1.1;font-weight:200;color:var(--comet)}
+.count:hover{border-color:var(--primary)}
+.count[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+.count[aria-pressed=true] b,.count[aria-pressed=true] .label,.count[aria-pressed=true] .muted{color:var(--bg)}
+.count:disabled{cursor:default;opacity:.5}
+.all{font:600 13px Inter,system-ui,sans-serif;color:var(--primary);background:none;border:0;padding:10px 0 0;cursor:pointer}
+.s{display:inline-block;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.s.p0{background:var(--primary);color:var(--bg)}.s.p1{background:#FAEFCB;color:#66401A}.s.p2{background:#ECEBEE;color:#44434B}.s.sobre{background:var(--nude);color:var(--comet)}
+details{background:var(--raised);border:1px solid var(--border);border-radius:16px;margin-top:12px;padding:0 16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:var(--open);color:var(--primary);font-weight:600;font-size:13px}
+details[open]>summary::after{content:var(--close)}
+.title{flex:1;font-weight:600;color:var(--comet)}
+.item{display:grid;grid-template-columns:1fr 190px;gap:20px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.item>div:last-child{border-left:1px solid var(--border);padding-left:20px}
+dt{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+dd{margin:2px 0 12px}.item dl{margin:0}.side dd{font-weight:600;color:var(--comet)}
+ol{margin:4px 0;padding-left:20px}li{margin:4px 0}
+.item details{margin:0;background:var(--raised);border-radius:12px}.item details summary{padding:10px 0;font-size:13px;color:var(--primary);font-weight:600}
+ul{overflow-wrap:anywhere;padding-left:20px}
+a{color:var(--primary);font-weight:600}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+footer{margin-top:40px;border-top:1px solid var(--border);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:30px}.item{grid-template-columns:1fr}.item>div:last-child{border:0;padding:0}.counts{gap:8px}.count{padding:10px}.count .muted{display:none}summary{flex-wrap:wrap}}
+</style></head><body><main>
+<div class="brand"><!--HEADER--></div>
+<div id="report"></div>
+<footer class="label">MVP to product / Giulia Falcão</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),T=D.labels,R=document.getElementById("report");
+document.documentElement.lang=D.lang;document.title=D.app+" | "+T.title;
+const el=(tag,cls,text,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.append(e);return e};
+const list=(tag,items,parent)=>{const l=el(tag,"",null,parent);(items||[]).forEach(t=>el("li","",t,l));return l};
+const badge=(p,parent)=>el("span","s p"+p,T.priority[p],parent);
+const css=document.documentElement.style;css.setProperty("--open",JSON.stringify(T.open));css.setProperty("--close",JSON.stringify(T.close));
+const problems=[...(D.problems||[])].sort((a,b)=>a.priority-b.priority);
+const intro=el("div","intro",null,R);el("div","label",T.title+" · "+D.app+" · "+D.date,intro);el("h1","",D.verdict,intro);if(D.summary)el("p","lead",D.summary,intro);el("p","muted",T.private,intro);
+const openProblem=i=>{show(null);const d=document.getElementById("p"+i);d.open=true;d.scrollIntoView()};
+if(problems.length){const h=el("div","hero",null,R);el("div","label",T.start,h);el("h3","",problems[0].title,h);el("p","",problems[0].fix[0],h);const a=el("a","",T.see,el("p","",null,h));a.href="#p1";a.onclick=e=>{e.preventDefault();openProblem(1)}}
+const counts=el("div","counts",null,R);const buttons=[0,1,2].map(p=>{const n=problems.filter(x=>x.priority===p).length,c=el("button","count",null,counts);c.type="button";c.disabled=!n;c.setAttribute("aria-pressed","false");el("b","",String(n),c);el("div","label",T.priority[p],c);el("div","muted",T.meaning[p],c);c.onclick=()=>show(c.getAttribute("aria-pressed")==="true"?null:p);return c});
+const all=el("button","all",T.all,R);all.type="button";all.hidden=true;all.onclick=()=>show(null);
+function show(p){buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===p)));all.hidden=p===null;document.querySelectorAll("[data-p]").forEach(e=>e.hidden=p!==null&&Number(e.dataset.p)!==p)}
+el("h2","",T.plan,R);
+problems.forEach((x,i)=>{const d=el("details","",null,R);d.id="p"+(i+1);d.dataset.p=x.priority;const sum=el("summary","",null,d);badge(x.priority,sum);el("span","title",(i+1)+". "+x.title,sum);
+const c=el("div","item",null,d),l=el("div","",null,c),dl=el("dl","",null,l);el("dt","",T.happens,dl);el("dd","",x.happens,dl);el("dt","",T.fix,dl);list("ol",x.fix,el("dd","",null,dl));el("dt","",T.fixed,dl);el("dd","",x.fixed,dl);
+const dev=el("details","",null,l);el("summary","",T.developer,dev);list("ul",x.developer,dev);
+const side=el("dl","side",null,el("div","",null,c));for(const[k,v]of[[T.priorityWord,T.priority[x.priority]],[T.who,x.who]]){el("dt","",k,side);el("dd","",v,side)}});
+function group(title,count){const d=el("details","",null,R),sum=el("summary","",null,d);el("span","s sobre",title+": "+count,sum);return d}
+if((D.confirm||[]).length){el("h2","",T.confirm,R);[...D.confirm].sort((a,b)=>a.priority-b.priority).forEach(x=>{const d=el("details","",null,R),sum=el("summary","",null,d);badge(x.priority,sum);el("span","title",x.title,sum);const c=el("div","item",null,d),dl=el("dl","",null,el("div","",null,c));
+for(const[k,v]of[[T.where,x.where],[T.look,x.look],[T.paste,x.paste]]){el("dt","",k,dl);el("dd","",v,dl)}c.style.gridTemplateColumns="1fr"})}
+for(const[key,title]of[["done",T.done],["na",T.na],["about",T.about]])if((D[key]||[]).length)list("ul",D[key],group(title,D[key].length));
+</script></body></html>
