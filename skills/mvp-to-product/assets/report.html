@@ -62,6 +62,7 @@ const problems=[...(D.problems||[])].sort((a,b)=>a.priority-b.priority);
 const intro=el("div","intro",null,R);el("div","label",T.title+" · "+D.app+" · "+D.date,intro);el("h1","",D.verdict,intro);if(D.summary)el("p","lead",D.summary,intro);el("p","muted",T.private,intro);
 if(D.warning)el("p","warn",D.warning,intro);
 if((D.unseen||[]).length){const u=el("div","unseen",null,intro);el("div","label",T.unseen,u);list("ul",D.unseen,u)}
+if((D.done||[]).length){const u=el("div","unseen",null,intro);el("div","label",T.done,u);list("ul",D.done,u)}
 const openProblem=i=>{show(null);const d=document.getElementById("p"+i);d.open=true;d.scrollIntoView()};
 if(problems.length){const h=el("div","hero",null,R);el("div","label",T.start,h);el("h3","",problems[0].title,h);el("p","",problems[0].fix[0],h);const a=el("a","",T.see,el("p","",null,h));a.href="#p1";a.onclick=e=>{e.preventDefault();openProblem(1)}}
 const counts=el("div","counts",null,R);const buttons=[0,1,2].map(p=>{const n=problems.filter(x=>x.priority===p).length,c=el("button","count",null,counts);c.type="button";c.disabled=!n&&!(D.confirm||[]).some(x=>x.priority===p);c.setAttribute("aria-pressed","false");el("b","",String(n),c);el("div","label",T.priority[p],c);el("div","muted",T.meaning[p],c);c.onclick=()=>show(c.getAttribute("aria-pressed")==="true"?null:p);return c});
@@ -75,5 +76,4 @@ const side=el("dl","side",null,el("div","",null,c));for(const[k,v]of[[T.priority
 function group(title,count){const d=el("details","",null,R),sum=el("summary","",null,d);el("span","s sobre",title+": "+count,sum);return d}
 if((D.confirm||[]).length){el("h2","",T.confirm,R).id="confirm";[...D.confirm].sort((a,b)=>a.priority-b.priority).forEach(x=>{const d=el("details","",null,R),sum=el("summary","",null,d);d.dataset.p=x.priority;badge(x.priority,sum);el("span","title",x.title,sum);const c=el("div","item",null,d),dl=el("dl","",null,el("div","",null,c));
 for(const[k,v]of[[T.where,x.where],[T.look,x.look],[T.paste,x.paste]]){el("dt","",k,dl);el("dd","",v,dl)}c.style.gridTemplateColumns="1fr"})}
-if((D.done||[]).length)list("ul",D.done,group(T.done,D.done.length));
 </script></body></html>
