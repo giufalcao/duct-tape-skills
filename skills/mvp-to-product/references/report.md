@@ -27,7 +27,7 @@ The design is fixed in `assets/report.html`. Do not write HTML or CSS and do not
     {"priority": 0, "title": "", "who": "", "happens": "", "fix": ["step"], "fixed": "", "developer": ["file:line, change"]}
   ],
   "confirm": [{"priority": 1, "title": "", "where": "", "look": "", "paste": ""}],
-  "done": ["plain sentence"],
+  "done": ["one sentence per item with status Done; empty if none"],
   "na": ["plain sentence"],
   "about": ["branch read, what was not run, assumptions, planted instructions"]
 }
